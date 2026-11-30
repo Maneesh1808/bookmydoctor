@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookMyDoctor (Uttar Pradesh) — Book UP Hospitals, Blood Tests, USG, X-Ray &amp; Labs</title>
+  <meta name="description" content="BookMyDoctor (Uttar Pradesh) lets you book multi-specialty hospitals, specialist doctors, blood tests, ultrasound (USG), digital X-ray, CT/MRI scans, and full-body health checkups across Uttar Pradesh." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <div class="top-banner" role="region" aria-label="Promotions">
+    <div class="container top-banner-inner">
+      <span><strong>BookMyDoctor Uttar Pradesh:</strong> Currently serving Lucknow, Kanpur, Varanasi, Agra, Prayagraj, Noida, Ghaziabad, Meerut, Gorakhpur, Bareilly, Aligarh &amp; Jhansi &bull; Use <code>HEALTH15</code> for 15% off</span>
+      <span class="emergency-pill">UP Medical Helpline / Ambulance: <strong>108 / 102</strong></span>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="BookMyDoctor Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#0D9488"/>
+            <path d="M18 8V28M8 18H28" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="27" cy="9" r="3" fill="#CCFBF1"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">BookMy<span>Doctor</span></span>
+          <span class="brand-tagline">Uttar Pradesh &bull; Hospitals &amp; Labs</span>
+        </span>
+      </a>
+
+      <div class="city-selector-wrap">
+        <label for="cityFilter" class="sr-only">Select Uttar Pradesh City</label>
+        <span class="pin-icon" aria-hidden="true">&#128205;</span>
+        <select id="cityFilter" class="city-select">
+          <option value="All">All UP Cities</option>
+          <option value="Lucknow">Lucknow</option>
+          <option value="Kanpur">Kanpur</option>
+          <option value="Varanasi">Varanasi</option>
+          <option value="Agra">Agra</option>
+          <option value="Prayagraj">Prayagraj</option>
+          <option value="Noida">Noida</option>
+          <option value="Ghaziabad">Ghaziabad</option>
+          <option value="Meerut">Meerut</option>
+          <option value="Gorakhpur">Gorakhpur</option>
+          <option value="Bareilly">Bareilly</option>
+          <option value="Aligarh">Aligarh</option>
+          <option value="Jhansi">Jhansi</option>
+        </select>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#catalog" data-quick-cat="blood">Blood Tests</a>
+        <a href="#catalog" data-quick-cat="usg">USG &amp; X-Ray</a>
+        <a href="#catalog" data-quick-cat="doctor">Doctors (OPD)</a>
+        <a href="#catalog" data-quick-cat="hospital">UP Hospitals</a>
+        <a href="#test-guide">How Tests Work</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="authGuestLinks" class="auth-nav-group">
+          <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+          <a href="register.html" class="btn btn-ghost btn-sm">Register</a>
+        </div>
+        <div id="authUserControls" class="auth-nav-group hidden">
+          <span id="headerUserName" class="user-pill">Hi, Patient</span>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">Logout</button>
+        </div>
+        <button type="button" id="openBookingsBtn" class="btn btn-ghost btn-sm">
+          <span>My Bookings</span>
+          <span id="bookingsBadge" class="badge badge-muted">0</span>
+        </button>
+        <button type="button" id="openCartBtn" class="btn btn-primary btn-sm">
+          <span>Bag</span>
+          <span id="cartBadge" class="badge badge-light">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-kicker">Currently Live in Uttar Pradesh &bull; NABH &amp; NABL Network</div>
+          <h1>Book Uttar Pradesh Hospitals &amp; Every Diagnostic Test Online</h1>
+          <p class="hero-subtitle">
+            Compare prices and book <strong>Blood Tests</strong>, <strong>Ultrasound (USG)</strong>,
+            <strong>Digital X-Ray</strong>, <strong>CT/MRI Scans</strong>, <strong>ECG/Echo</strong>, and
+            <strong>UP Hospital Appointments</strong> (SGPGI, Medanta Lucknow, Regency Kanpur, BHU Varanasi, Fortis Noida, AIIMS Gorakhpur) — with step-by-step explanations of what happens during every test.
+          </p>
+
+          <form id="heroSearchForm" class="search-bar" role="search">
+            <label for="searchInput" class="sr-only">Search tests, scans, UP hospitals or doctors</label>
+            <span class="search-icon" aria-hidden="true">&#128269;</span>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search CBC, USG Abdomen, Chest X-Ray, MRI, Medanta Lucknow, SGPGI, Kanpur..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+
+          <div class="quick-searches">
+            <span class="quick-label">Popular in UP:</span>
+            <button type="button" class="chip" data-search="CBC">CBC Blood Test</button>
+            <button type="button" class="chip" data-search="USG">Whole Abdomen USG</button>
+            <button type="button" class="chip" data-search="X-Ray">Chest X-Ray</button>
+            <button type="button" class="chip" data-search="MRI">MRI Brain</button>
+            <button type="button" class="chip" data-search="Lucknow">Lucknow Hospitals</button>
+            <button type="button" class="chip" data-search="Cardiology">Cardiologist</button>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-stats-card">
+            <h3>Uttar Pradesh Diagnostic &amp; Hospital Hub</h3>
+            <div class="stats-grid">
+              <div class="stat-item">
+                <span class="stat-num">12</span>
+                <span class="stat-label">UP Districts Covered</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">13+</span>
+                <span class="stat-label">UP Hospitals &amp; Labs</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">6 AM</span>
+                <span class="stat-label">Home Collection Starts</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-num">6-24h</span>
+                <span class="stat-label">Digital Report Delivery</span>
+              </div>
+            </div>
+            <ul class="hero-checklist">
+              <li>Structured on Kaggle/NHP India Uttar Pradesh health facility directory</li>
+              <li>Clear patient guide on <strong>what happens during each test</strong></li>
+              <li>Sign in or use demo login to persist bookings in SQLite backend</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Tiles -->
+    <section class="category-strip">
+      <div class="container">
+        <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Service Categories">
+          <button type="button" class="cat-tab active" data-category="all" role="tab" aria-selected="true">
+            <span class="cat-icon">&#127973;</span>
+            <span>All Services</span>
+          </button>
+          <button type="button" class="cat-tab" data-category="blood" role="tab" aria-selected="false">
+            <span class="cat-icon">&#129656;</span>
+            <span>Blood &amp; Pathology</span>
+          </button>
+          <button type="button" class="cat-tab" data-category="usg" role="tab" aria-selected="false">
+            <span class="cat-icon">&#128225;</span>
+            <span>USG / Ultrasound</span>
+          </button>
+          <button type="button" class="cat-tab" data-category="xray" role="tab" aria-selected="false">
+            <span class="cat-icon">&#129460;</span>
+            <span>X-Ray</span>
+          </button>
+          <button type="button" class="cat-tab" data-category="scan" role="tab" aria-selected="false">
+            <span class="cat-icon">&#129504;</span>
+            <span>CT &amp; MRI Scans</span>
+          </button>
+          <button type="button" class="cat-tab" data-category="cardiac" role="tab" aria-selected="false">
+            <span class="cat-icon">&#10084;&#65039;</span>
+            <span>Heart, ECG &amp; Special</span>
+          </button>
+          <button type="button" class="cat-tab" data-category="package" role="tab" aria-selected="false">
+            <span class="cat-icon">&#128203;</span>
+            <span>Health Packages</span>
+          </button>
+          <button type="button" class="cat-tab" data-category="hospital" role="tab" aria-selected="false">
+            <span class="cat-icon">&#129658;</span>
+            <span>UP Hospitals</span>
+          </button>
+          <button type="button" class="cat-tab" data-category="doctor" role="tab" aria-selected="false">
+            <span class="cat-icon">&#128104;&#8205;&#9877;&#65039;</span>
+            <span>All Doctors (OPD)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <h2 id="catalogTitle">All Hospitals, Diagnostic Labs &amp; Medical Tests</h2>
+            <p id="catalogCount" class="muted">Showing all available services</p>
+          </div>
+
+          <div class="catalog-controls">
+            <label class="toggle-chip">
+              <input type="checkbox" id="homeCollectionOnly" />
+              <span>Home Sample Collection Only</span>
+            </label>
+
+            <label class="toggle-chip">
+              <input type="checkbox" id="noFastingOnly" />
+              <span>No Fasting Required</span>
+            </label>
+
+            <select id="sortSelect" class="sort-select" aria-label="Sort results">
+              <option value="recommended">Sort: Recommended</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Rated</option>
+            </select>
+
+            <button type="button" id="resetFiltersBtn" class="btn btn-ghost btn-sm">Reset</button>
+          </div>
+        </div>
+
+        <div id="symptomBar" class="symptom-bar" role="region" aria-label="Filter by symptom or health need">
+          <span class="symptom-label">Not sure what to book? Filter by Symptom:</span>
+          <button type="button" class="symptom-chip active" data-symptom="all">All</button>
+          <button type="button" class="symptom-chip" data-symptom="fever">Fever &amp; Weakness</button>
+          <button type="button" class="symptom-chip" data-symptom="stomach">Stomach / Kidney Pain</button>
+          <button type="button" class="symptom-chip" data-symptom="chest">Chest Pain / Cough</button>
+          <button type="button" class="symptom-chip" data-symptom="ortho">Joint / Back Pain</button>
+          <button type="button" class="symptom-chip" data-symptom="metabolic">Diabetes &amp; Thyroid</button>
+        </div>
+
+        <div id="catalogGrid" class="catalog-grid">
+          <!-- Dynamically populated by app.js -->
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-icon">&#128270;</div>
+          <h3>No matching tests or hospitals found</h3>
+          <p>Try clearing filters or searching another term like <strong>CBC</strong>, <strong>USG</strong>, <strong>X-Ray</strong>, <strong>MRI</strong>, or <strong>Hospital</strong>.</p>
+          <button type="button" id="clearEmptyBtn" class="btn btn-primary">Show All Services</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- What Happens During Each Test (Educational & Transparency Section) -->
+    <section id="test-guide" class="guide-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Patient Transparency Guide</span>
+          <h2>What Actually Happens During Your Test?</h2>
+          <p>First time getting a scan or blood test? Understand the exact procedure, comfort level, fasting rules, and report timing before you book.</p>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <div class="guide-badge">Blood &amp; Pathology</div>
+            <h3>Blood Tests (CBC, Thyroid, LFT, KFT, Lipid)</h3>
+            <p>A trained phlebotomist cleans a vein in your arm with an alcohol swab and draws 3–5 ml of blood using a sterile single-use needle.</p>
+            <ul>
+              <li><strong>Time taken:</strong> 5 minutes</li>
+              <li><strong>Preparation:</strong> 8–12 hr fasting for Lipid/Sugar; none for CBC/Thyroid</li>
+              <li><strong>Reports:</strong> 6–12 hours digitally</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-badge">Ultrasound (USG)</div>
+            <h3>USG (Abdomen, Pelvis, KUB, Obs-Gyn, Doppler)</h3>
+            <p>Completely painless and radiation-free. Warm water-based gel is applied to your skin while a radiologist glides a small handheld probe over the area to view organs live.</p>
+            <ul>
+              <li><strong>Time taken:</strong> 15–20 minutes</li>
+              <li><strong>Preparation:</strong> Full bladder (drink 4–5 glasses of water) or 6-hr fast for Abdomen</li>
+              <li><strong>Reports:</strong> Same day / 2–4 hours</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-badge">Digital Radiography</div>
+            <h3>X-Ray (Chest, Spine, Knee, Dental OPG)</h3>
+            <p>You stand or lie near a digital detector plate for a few seconds. You may be asked to hold your breath briefly so the image stays sharp.</p>
+            <ul>
+              <li><strong>Time taken:</strong> 5–10 minutes</li>
+              <li><strong>Preparation:</strong> Remove metal jewelry/zippers; inform technician if pregnant</li>
+              <li><strong>Reports:</strong> 1–3 hours</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-badge">Advanced Imaging</div>
+            <h3>CT Scan &amp; MRI Scan</h3>
+            <p>You lie comfortably on a sliding table that moves into a doughnut-shaped scanner (CT uses fast X-rays; MRI uses safe magnetic fields with rhythmic tapping sounds).</p>
+            <ul>
+              <li><strong>Time taken:</strong> 10 min (CT) / 25–45 min (MRI)</li>
+              <li><strong>Preparation:</strong> Remove all metal for MRI; check kidney creatinine if contrast is advised</li>
+              <li><strong>Reports:</strong> 6–24 hours</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-badge">Cardiac &amp; Neuro</div>
+            <h3>ECG, 2D Echo, TMT &amp; EEG</h3>
+            <p>Small sticky electrodes are placed on your chest (ECG/TMT) or scalp (EEG) to record electrical signals, or ultrasound gel is used to view heart valves live (2D Echo).</p>
+            <ul>
+              <li><strong>Time taken:</strong> 10–30 minutes</li>
+              <li><strong>Preparation:</strong> Wear comfortable clothes/shoes for TMT treadmill test</li>
+              <li><strong>Reports:</strong> Immediate to 4 hours</li>
+            </ul>
+          </article>
+
+          <article class="guide-card">
+            <div class="guide-badge">Hospital Visits</div>
+            <h3>Multi-Specialty Hospital Consultations</h3>
+            <p>Book confirmed OP slots with Cardiologists, Orthopedists, Gynecologists, Neurologists, Pediatricians &amp; General Physicians with zero queue surprises.</p>
+            <ul>
+              <li><strong>Time taken:</strong> 15–30 min consultation</li>
+              <li><strong>Preparation:</strong> Carry prior prescriptions, blood reports, or X-ray/MRI films</li>
+              <li><strong>Follow-up:</strong> Digital prescription &amp; lab link</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partnered Labs & Hospitals Showcase -->
+    <section class="partners-section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Uttar Pradesh Directory Network</span>
+          <h2>Partnered Hospitals &amp; Diagnostic Labs in Uttar Pradesh</h2>
+          <p>Curated across 12 Uttar Pradesh districts (Lucknow, Kanpur, Varanasi, Agra, Prayagraj, Noida, Ghaziabad, Meerut, Gorakhpur, Bareilly, Aligarh &amp; Jhansi) referencing Kaggle/NHP India health directory records.</p>
+        </div>
+        <div id="partnersGrid" class="partners-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand footer-brand">
+          <span class="brand-name">BookMy<span>Doctor</span></span>
+        </div>
+        <p class="footer-note">
+          Unified platform to book hospitals, specialist doctors, blood tests, USG, digital X-ray, CT/MRI scans, and preventive health checkups.
+        </p>
+        <p class="disclaimer">
+          Medical Disclaimer: Diagnostic preparation guidelines are informational. Always follow your physician's specific clinical instructions. In a medical emergency, dial 108 / 112 or visit the nearest emergency ward immediately.
+        </p>
+      </div>
+      <div>
+        <h4>Diagnostics</h4>
+        <ul class="footer-links">
+          <li><a href="#catalog" data-quick-cat="blood">Blood &amp; Pathology Tests</a></li>
+          <li><a href="#catalog" data-quick-cat="usg">Ultrasound (USG) Scans</a></li>
+          <li><a href="#catalog" data-quick-cat="xray">Digital X-Ray</a></li>
+          <li><a href="#catalog" data-quick-cat="scan">CT &amp; MRI Imaging</a></li>
+          <li><a href="#catalog" data-quick-cat="cardiac">ECG, 2D Echo &amp; TMT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hospitals &amp; Care</h4>
+        <ul class="footer-links">
+          <li><a href="#catalog" data-quick-cat="hospital">Book Hospital Appointment</a></li>
+          <li><a href="#catalog" data-quick-cat="package">Full Body Health Packages</a></li>
+          <li><a href="#test-guide">How Tests Happen Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li>Helpline: 1800-102-2633</li>
+          <li>Email: care@bookmydoctor.health</li>
+          <li>Hours: 6:00 AM – 10:00 PM IST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 BookMyDoctor Health Platforms. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Slide-over Booking Bag / Checkout Drawer -->
+  <div id="cartOverlay" class="overlay hidden" aria-hidden="true"></div>
+  <aside id="cartDrawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
+    <div class="drawer-header">
+      <div>
+        <h2 id="cartDrawerTitle">Your Booking Bag</h2>
+        <p class="muted">Review tests, choose lab/hospital &amp; confirm slot</p>
+      </div>
+      <button type="button" class="icon-close" data-close-drawer aria-label="Close booking bag">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cartEmptyMsg" class="cart-empty">
+        <p>Your booking bag is empty.</p>
+        <p class="muted">Add blood tests, USG, X-ray, scans, or a hospital doctor appointment to get started.</p>
+      </div>
+
+      <div id="cartContent" class="hidden">
+        <div id="cartItemsList" class="cart-items-list"></div>
+
+        <!-- Promo Code -->
+        <div class="promo-box">
+          <label for="promoInput">Promo / Coupon Code</label>
+          <div class="promo-row">
+            <input type="text" id="promoInput" placeholder="Try HEALTH15" />
+            <button type="button" id="applyPromoBtn" class="btn btn-outline btn-sm">Apply</button>
+          </div>
+          <p id="promoFeedback" class="promo-feedback"></p>
+        </div>
+
+        <!-- Checkout Form -->
+        <form id="bookingForm" class="booking-form" novalidate>
+          <h3>Appointment &amp; Patient Details</h3>
+
+          <div class="form-group">
+            <label for="visitMode">Visit Type</label>
+            <select id="visitMode" required>
+              <option value="center">Center / Hospital Visit</option>
+              <option value="home">Home Sample Collection</option>
+            </select>
+            <small id="visitModeNote" class="field-hint"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="selectedCenter">Select Preferred Lab / Hospital</label>
+            <select id="selectedCenter" required></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookingDate">Preferred Date</label>
+              <input type="date" id="bookingDate" required />
+            </div>
+            <div class="form-group">
+              <label for="bookingSlot">Time Slot</label>
+              <select id="bookingSlot" required>
+                <option value="07:00 AM - 08:30 AM (Fasting Slot)">07:00 AM - 08:30 AM (Fasting)</option>
+                <option value="09:00 AM - 11:00 AM">09:00 AM - 11:00 AM</option>
+                <option value="11:30 AM - 01:30 PM">11:30 AM - 01:30 PM</option>
+                <option value="02:30 PM - 04:30 PM">02:30 PM - 04:30 PM</option>
+                <option value="05:30 PM - 07:30 PM">05:30 PM - 07:30 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientName">Patient Full Name *</label>
+              <input type="text" id="patientName" placeholder="e.g. Aarav Sharma" required />
+            </div>
+            <div class="form-group">
+              <label for="patientAge">Age *</label>
+              <input type="number" id="patientAge" min="0" max="120" placeholder="32" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="patientGender">Gender *</label>
+              <select id="patientGender" required>
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="patientPhone">Mobile Number *</label>
+              <input type="tel" id="patientPhone" placeholder="10-digit mobile" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="patientEmail">Email for Digital Reports *</label>
+            <input type="email" id="patientEmail" placeholder="name@example.com" required />
+          </div>
+
+          <div id="homeAddressGroup" class="form-group hidden">
+            <label for="patientAddress">Home Collection Address &amp; Landmark *</label>
+            <textarea id="patientAddress" rows="2" placeholder="Flat/House No., Street, Area, Pincode"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="referralNotes">Referring Doctor / Symptoms (Optional)</label>
+            <input type="text" id="referralNotes" placeholder="e.g. Dr. Mehta, routine checkup or abdominal pain" />
+          </div>
+
+          <div class="form-group">
+            <label for="paymentMethod">Payment Method (Generates Bill &amp; Receipt) *</label>
+            <select id="paymentMethod" required>
+              <option value="UPI (GPay / PhonePe)">UPI (GPay / PhonePe / Paytm) — Instant Receipt</option>
+              <option value="Credit / Debit Card">Credit / Debit Card — Instant Receipt</option>
+              <option value="Net Banking">Net Banking — Instant Receipt</option>
+              <option value="Pay at Hospital / Lab Counter">Pay at Hospital / Lab Counter</option>
+            </select>
+          </div>
+
+          <div id="priceSummary" class="price-summary"></div>
+
+          <p id="formError" class="form-error hidden"></p>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">Confirm &amp; Generate Bill Receipt</button>
+        </form>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Generic Details Modal (Test Details / Hospital Doctors / My Bookings / Confirmation) -->
+  <div id="modalOverlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modalTitle">Details</h2>
+        <button type="button" id="closeModalBtn" class="icon-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

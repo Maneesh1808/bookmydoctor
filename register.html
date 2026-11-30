@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — BookMyDoctor Uttar Pradesh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-body">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#0D9488"/>
+            <path d="M18 8V28M8 18H28" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="27" cy="9" r="3" fill="#CCFBF1"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">BookMy<span>Doctor</span></span>
+          <span class="brand-tagline">Uttar Pradesh &bull; Hospitals &amp; Labs</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-ghost btn-sm">Back to Home</a>
+        <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="hero-kicker">Currently Active: Uttar Pradesh Only</div>
+      <h1>Create Your Patient Account</h1>
+      <p class="muted">Register once to book blood tests, USG, X-Ray, CT/MRI &amp; hospitals across Uttar Pradesh.</p>
+
+      <form id="registerForm" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" placeholder="e.g. Priya Srivastava" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" placeholder="priya@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Mobile Number (10 digits) *</label>
+            <input type="tel" id="phone" placeholder="9876543210" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="city">District / City (Uttar Pradesh Only) *</label>
+          <select id="city" required>
+            <option value="">Select your UP city</option>
+            <option value="Lucknow">Lucknow</option>
+            <option value="Kanpur">Kanpur</option>
+            <option value="Varanasi">Varanasi</option>
+            <option value="Agra">Agra</option>
+            <option value="Prayagraj">Prayagraj</option>
+            <option value="Noida">Noida</option>
+            <option value="Ghaziabad">Ghaziabad</option>
+            <option value="Meerut">Meerut</option>
+            <option value="Gorakhpur">Gorakhpur</option>
+            <option value="Bareilly">Bareilly</option>
+            <option value="Aligarh">Aligarh</option>
+            <option value="Jhansi">Jhansi</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="password">Password (min 6 chars) *</label>
+            <input type="password" id="password" placeholder="Create password" required />
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password *</label>
+            <input type="password" id="confirmPassword" placeholder="Re-enter password" required />
+          </div>
+        </div>
+
+        <p id="registerError" class="form-error hidden"></p>
+        <p id="registerSuccess" class="form-success hidden"></p>
+
+        <button type="submit" id="registerSubmitBtn" class="btn btn-primary btn-block btn-lg">Create Account</button>
+      </form>
+
+      <div class="auth-footer-links">
+        <span>Already registered?</span>
+        <a href="login.html">Sign in here</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="auth.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("registerForm");
+      const fullNameInput = document.getElementById("fullName");
+      const emailInput = document.getElementById("email");
+      const phoneInput = document.getElementById("phone");
+      const cityInput = document.getElementById("city");
+      const passwordInput = document.getElementById("password");
+      const confirmInput = document.getElementById("confirmPassword");
+      const errorBox = document.getElementById("registerError");
+      const successBox = document.getElementById("registerSuccess");
+      const submitBtn = document.getElementById("registerSubmitBtn");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        errorBox.classList.add("hidden");
+        successBox.classList.add("hidden");
+
+        const fullName = fullNameInput.value.trim();
+        const email = emailInput.value.trim();
+        const phone = phoneInput.value.replace(/\D/g, "");
+        const city = cityInput.value;
+        const password = passwordInput.value;
+        const confirmPassword = confirmInput.value;
+
+        const showErr = (msg) => {
+          errorBox.textContent = msg;
+          errorBox.classList.remove("hidden");
+        };
+
+        if (fullName.length < 2) return showErr("Please enter your full name.");
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showErr("Please enter a valid email address.");
+        if (phone.length !== 10) return showErr("Please enter a valid 10-digit mobile number.");
+        if (!city) return showErr("Please select your city in Uttar Pradesh.");
+        if (password.length < 6) return showErr("Password must be at least 6 characters.");
+        if (password !== confirmPassword) return showErr("Passwords do not match.");
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Creating account...";
+
+        try {
+          const result = await window.BMD_AUTH.registerUser({
+            fullName,
+            email,
+            phone,
+            city,
+            password
+          });
+          successBox.textContent = `Account created for ${result.user.full_name} (${result.user.city})! Redirecting...`;
+          successBox.classList.remove("hidden");
+          setTimeout(() => {
+            window.location.href = "index.html";
+          }, 800);
+        } catch (err) {
+          showErr(err.message || "Registration failed.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Create Account";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

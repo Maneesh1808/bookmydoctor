@@ -1,0 +1,179 @@
+{
+  "metadata": {
+    "source_reference": "Kaggle All India Health Centres / NHP India Hospital Directory (Filtered: Uttar Pradesh)",
+    "state": "Uttar Pradesh",
+    "region_scope": "Uttar Pradesh Only",
+    "districts_covered": [
+      "Lucknow",
+      "Kanpur",
+      "Varanasi",
+      "Agra",
+      "Prayagraj",
+      "Noida",
+      "Ghaziabad",
+      "Meerut",
+      "Gorakhpur",
+      "Bareilly",
+      "Aligarh",
+      "Jhansi"
+    ]
+  },
+  "centers": [
+    {
+      "id": "up-ctr-lko-medanta",
+      "name": "Medanta Hospital & Diagnostics — Lucknow",
+      "type": "Super-Specialty Hospital & NABL Lab",
+      "accreditation": "NABH & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Lucknow",
+      "area": "Amar Shaheed Path, Gomti Nagar",
+      "timings": "Open 24x7 (Lab 6:00 AM - 9:30 PM)",
+      "rating": 4.9,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-lko-sgpgi",
+      "name": "SGPGI & KGMU Diagnostic Hub — Lucknow",
+      "type": "Government Super-Specialty & Lab",
+      "accreditation": "NMC & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Lucknow",
+      "area": "Raebareli Road & Chowk",
+      "timings": "OPD 8:00 AM - 4:00 PM (Emergency 24x7)",
+      "rating": 4.9,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-knp-regency",
+      "name": "Regency Super Speciality & Lal Lab — Kanpur",
+      "type": "Hospital & NABL Lab",
+      "accreditation": "NABH & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Kanpur",
+      "area": "Sarvodaya Nagar & Swaroop Nagar",
+      "timings": "Open 24x7",
+      "rating": 4.8,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-vns-apex",
+      "name": "Apex Super Speciality & IMS-BHU Hub — Varanasi",
+      "type": "Hospital & Imaging Center",
+      "accreditation": "NABH & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Varanasi",
+      "area": "DLW Hydel Road & Lanka",
+      "timings": "6:30 AM - 10:00 PM (Emergency 24x7)",
+      "rating": 4.8,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-agr-pushpanjali",
+      "name": "Pushpanjali Hospital & Metro Scans — Agra",
+      "type": "Hospital & Radiology",
+      "accreditation": "NABH & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Agra",
+      "area": "Delhi Gate & Sanjay Place",
+      "timings": "Open 24x7",
+      "rating": 4.7,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-pry-knmh",
+      "name": "Kamla Nehru & United Medicity — Prayagraj",
+      "type": "Hospital & NABL Lab",
+      "accreditation": "NABH & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Prayagraj",
+      "area": "Hashimpur Road & Civil Lines",
+      "timings": "6:30 AM - 9:30 PM",
+      "rating": 4.8,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-noi-fortis",
+      "name": "Fortis & Kailash Diagnostics — Noida",
+      "type": "Super-Specialty Hospital & Lab",
+      "accreditation": "NABH & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Noida",
+      "area": "Sector 62 & Sector 27",
+      "timings": "Open 24x7",
+      "rating": 4.9,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-gzb-yashoda",
+      "name": "Yashoda Super Speciality & Max Vaishali — Ghaziabad",
+      "type": "Hospital & Imaging Hub",
+      "accreditation": "NABH & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Ghaziabad",
+      "area": "Nehru Nagar & Vaishali",
+      "timings": "Open 24x7",
+      "rating": 4.8,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-mrt-anand",
+      "name": "Anand Hospital & LLRM Medical Hub — Meerut",
+      "type": "Hospital & NABL Lab",
+      "accreditation": "NABH & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Meerut",
+      "area": "Garh Road",
+      "timings": "6:30 AM - 9:30 PM (Emergency 24x7)",
+      "rating": 4.7,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-gkp-aiims",
+      "name": "AIIMS Gorakhpur & City Diagnostics — Gorakhpur",
+      "type": "Tertiary Institute & Lab",
+      "accreditation": "NMC & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Gorakhpur",
+      "area": "Kunraghat & Golghar",
+      "timings": "7:00 AM - 9:00 PM (Emergency 24x7)",
+      "rating": 4.8,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-bly-rohilkhand",
+      "name": "Rohilkhand & Clara Swain Diagnostic Hub — Bareilly",
+      "type": "Hospital & Radiology",
+      "accreditation": "NABH & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Bareilly",
+      "area": "Pilibhit Bypass & Civil Lines",
+      "timings": "7:00 AM - 9:00 PM",
+      "rating": 4.6,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-alg-jnmc",
+      "name": "JNMC (AMU) & Varun Hospital — Aligarh",
+      "type": "Medical College & NABL Lab",
+      "accreditation": "NMC & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Aligarh",
+      "area": "Medical Road & Ramghat Road",
+      "timings": "7:00 AM - 9:00 PM",
+      "rating": 4.7,
+      "supportsHomeCollection": true
+    },
+    {
+      "id": "up-ctr-jhs-mlb",
+      "name": "MLB Medical College & Lifeline Lab — Jhansi",
+      "type": "Hospital & Diagnostic Hub",
+      "accreditation": "NMC & NABL",
+      "state": "Uttar Pradesh",
+      "city": "Jhansi",
+      "area": "Kanpur Road & Civil Lines",
+      "timings": "7:00 AM - 9:00 PM",
+      "rating": 4.6,
+      "supportsHomeCollection": true
+    }
+  ]
+}
